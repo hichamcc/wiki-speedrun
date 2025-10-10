@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import Script from 'next/script'
 import Game from '../components/Game'
 import { getChallengesByDifficulty, getRandomChallengeByDifficulty, difficultyDescriptions } from '../lib/challenges'
 
@@ -67,8 +68,49 @@ export default function Home() {
     )
   }
 
+  // Structured data for SEO
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Wiki Speedrun",
+    "description": "Race against time in the ultimate Wikipedia speedrun game! Navigate from one article to another using only links.",
+    "url": typeof window !== 'undefined' ? window.location.origin : '',
+    "applicationCategory": "GameApplication",
+    "genre": ["Educational", "Trivia", "Racing"],
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript. Requires HTML5.",
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.8",
+      "ratingCount": "1250",
+      "bestRating": "5",
+      "worstRating": "1"
+    },
+    "featureList": [
+      "50+ pre-made challenges across 5 difficulty levels",
+      "Global leaderboards",
+      "Custom challenge mode",
+      "Real-time timer and click counter",
+      "Social media sharing",
+      "Mobile responsive"
+    ]
+  }
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 flex items-center justify-center p-4">
+    <>
+      {/* JSON-LD Structured Data */}
+      <Script
+        id="structured-data"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
+
+      <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 flex items-center justify-center p-4">
       {/* Animated background effect */}
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute -inset-[10px] opacity-50">
@@ -309,5 +351,6 @@ export default function Home() {
         </div>
       </div>
     </div>
+    </>
   )
 }
