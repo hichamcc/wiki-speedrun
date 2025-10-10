@@ -1,0 +1,30 @@
+// This is your Prisma schema file
+// Learn more about it: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model SpeedrunRecord {
+  id              String   @id @default(uuid())
+  playerName      String   @map("player_name") @db.VarChar(50)
+  startArticle    String   @map("start_article") @db.VarChar(255)
+  targetArticle   String   @map("target_article") @db.VarChar(255)
+  difficulty      Int
+  clicks          Int
+  durationSeconds Int      @map("duration_seconds")
+  path            String[]
+  createdAt       DateTime @default(now()) @map("created_at")
+
+  @@index([startArticle, targetArticle])
+  @@index([difficulty])
+  @@index([createdAt(sort: Desc)])
+  @@index([clicks(sort: Asc)])
+  @@index([durationSeconds(sort: Asc)])
+  @@map("speedrun_records")
+}
