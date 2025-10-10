@@ -1,6 +1,9 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '../../../../lib/prisma.js';
 
+// Use Node.js runtime for Prisma
+export const runtime = 'nodejs';
+
 export async function POST(request) {
   try {
     const body = await request.json();
