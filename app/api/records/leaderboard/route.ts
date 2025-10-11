@@ -1,8 +1,6 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '../../../../lib/prisma.js';
 
-export const runtime = 'nodejs';
-
 export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
