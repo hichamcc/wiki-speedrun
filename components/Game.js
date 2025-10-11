@@ -35,8 +35,10 @@ export default function Game({ startArticle, targetArticle, difficulty, onExit }
     return () => clearInterval(timer)
   }, [startTime, isWon])
 
-  // Fetch leaderboard when game starts (for sidebar) and when player wins
+  // Fetch leaderboard ONLY when player wins (not on game start)
   useEffect(() => {
+    if (!isWon) return // Only fetch when won
+
     const fetchLeaderboard = async () => {
       setLoadingLeaderboard(true)
       try {
@@ -49,6 +51,7 @@ export default function Game({ startArticle, targetArticle, difficulty, onExit }
         }
       } catch (error) {
         console.error('Error fetching leaderboard:', error)
+        // Silently fail - leaderboard is optional
       } finally {
         setLoadingLeaderboard(false)
       }
