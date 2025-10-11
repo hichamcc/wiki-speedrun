@@ -125,14 +125,14 @@ export default function Home() {
         <div className="space-y-6">
           {/* Difficulty Selector */}
           <div className="border-b border-gray-200 pb-6">
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-semibold text-gray-800 flex items-center gap-2">
-                <span className="text-2xl">🎮</span>
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-4">
+              <h3 className="text-base sm:text-lg font-semibold text-gray-800 flex items-center gap-2">
+                <span className="text-xl sm:text-2xl">🎮</span>
                 Choose Your Challenge
               </h3>
               <button
                 onClick={() => { setShowCustom(true); setSelectedDifficulty(null); }}
-                className={`px-4 py-2 rounded-lg font-medium transition-colors ${
+                className={`px-4 py-2 rounded-lg font-medium transition-colors text-sm sm:text-base ${
                   showCustom
                     ? 'bg-blue-600 text-white'
                     : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
@@ -141,24 +141,24 @@ export default function Home() {
                 Custom
               </button>
             </div>
-            <div className="grid grid-cols-5 gap-3">
+            <div className="grid grid-cols-5 gap-2 sm:gap-3">
               {[1, 2, 3, 4, 5].map((level) => (
                 <button
                   key={level}
                   onClick={() => selectDifficulty(level)}
-                  className={`group relative p-4 rounded-xl transition-all transform hover:scale-105 ${
+                  className={`group relative p-2 sm:p-4 rounded-lg sm:rounded-xl transition-all transform hover:scale-105 ${
                     selectedDifficulty === level
                       ? 'shadow-xl'
                       : 'hover:shadow-lg'
                   }`}
                 >
-                  <div className={`absolute inset-0 bg-gradient-to-br ${getDifficultyColor(level)} rounded-xl opacity-${selectedDifficulty === level ? '100' : '0'} group-hover:opacity-100 transition-opacity`}></div>
+                  <div className={`absolute inset-0 bg-gradient-to-br ${getDifficultyColor(level)} rounded-lg sm:rounded-xl opacity-${selectedDifficulty === level ? '100' : '0'} group-hover:opacity-100 transition-opacity`}></div>
                   <div className="relative">
-                    <div className="text-3xl mb-1">{getDifficultyEmoji(level)}</div>
-                    <div className={`font-bold text-lg ${selectedDifficulty === level ? 'text-white' : 'text-gray-700 group-hover:text-white'}`}>
+                    <div className="text-xl sm:text-3xl mb-0.5 sm:mb-1">{getDifficultyEmoji(level)}</div>
+                    <div className={`font-bold text-sm sm:text-lg ${selectedDifficulty === level ? 'text-white' : 'text-gray-700 group-hover:text-white'}`}>
                       {level}
                     </div>
-                    <div className={`text-xs mt-1 ${selectedDifficulty === level ? 'text-white' : 'text-gray-600 group-hover:text-white'}`}>
+                    <div className={`text-[10px] sm:text-xs mt-0.5 sm:mt-1 ${selectedDifficulty === level ? 'text-white' : 'text-gray-600 group-hover:text-white'}`}>
                       {difficultyDescriptions[level].name}
                     </div>
                   </div>
@@ -166,8 +166,8 @@ export default function Home() {
               ))}
             </div>
             {selectedDifficulty && (
-              <div className="mt-4 p-4 bg-blue-50 rounded-lg border border-blue-200">
-                <p className="text-sm text-gray-700 text-center font-medium">
+              <div className="mt-4 p-3 sm:p-4 bg-blue-50 rounded-lg border border-blue-200">
+                <p className="text-xs sm:text-sm text-gray-700 text-center font-medium">
                   {difficultyDescriptions[selectedDifficulty].description}
                 </p>
               </div>
