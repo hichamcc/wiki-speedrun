@@ -22,6 +22,7 @@ export default function Game({ startArticle, targetArticle, difficulty, onExit }
   const [leaderboard, setLeaderboard] = useState([])
   const [loadingLeaderboard, setLoadingLeaderboard] = useState(false)
   const [showShareMenu, setShowShareMenu] = useState(false)
+  const [autoBackCountdown, setAutoBackCountdown] = useState(null)
 
   // Timer logic
   useEffect(() => {
@@ -80,16 +81,32 @@ export default function Game({ startArticle, targetArticle, difficulty, onExit }
         )
 
         if (!response.ok) {
-          const errorData = await response.json()
-          throw new Error(errorData.error || `HTTP error! status: ${response.status}`)
+          const errorData = await response.json().catch(() => ({}))
+          throw new Error(errorData.error || `Failed to load page (Status: ${response.status})`)
         }
 
         const data = await response.json()
         console.log('Wikipedia API response:', data)
 
         if (data.error) {
-          setError(`Article "${currentArticle}" not found`)
+          // Article not found - revert to previous article
+          setError(`Wikipedia article "${currentArticle}" not found.`)
           setArticleContent('')
+
+          // Start countdown
+          setAutoBackCountdown(3)
+          const countdownInterval = setInterval(() => {
+            setAutoBackCountdown(prev => {
+              if (prev <= 1) {
+                clearInterval(countdownInterval)
+                if (path.length > 1) {
+                  handleBack()
+                }
+                return null
+              }
+              return prev - 1
+            })
+          }, 1000)
         } else if (data.parse && data.parse.text) {
           setArticleContent(data.parse.text['*'])
 
@@ -99,12 +116,12 @@ export default function Game({ startArticle, targetArticle, difficulty, onExit }
             setIsWon(true)
           }
         } else {
-          setError('Invalid response from Wikipedia API')
+          setError('Wikipedia returned an unexpected response.')
           setArticleContent('')
         }
       } catch (err) {
         console.error('Error fetching article:', err)
-        setError(`Failed to load article: ${err.message}`)
+        setError(err.message || 'Failed to load Wikipedia article.')
         setArticleContent('')
       } finally {
         setLoading(false)
@@ -329,14 +346,46 @@ export default function Game({ startArticle, targetArticle, difficulty, onExit }
         )}
 
         {error && (
-          <div className="bg-red-50 border border-red-200 rounded-lg p-4 text-red-700">
-            {error}
-            <button
-              onClick={handleBack}
-              className="ml-4 text-sm underline hover:no-underline"
-            >
-              Go back
-            </button>
+          <div className="bg-gradient-to-r from-orange-50 to-red-50 border-2 border-orange-200 rounded-xl p-6 shadow-lg">
+            <div className="flex items-start gap-4">
+              <div className="flex-shrink-0">
+                <div className="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center">
+                  <span className="text-2xl">⚠️</span>
+                </div>
+              </div>
+              <div className="flex-1">
+                <h3 className="text-lg font-bold text-orange-900 mb-2">
+                  Oops! Page Not Found
+                </h3>
+                <p className="text-orange-800 mb-4">
+                  {error}
+                </p>
+                <p className="text-sm text-orange-700 mb-4">
+                  This Wikipedia page might not exist, or the link format wasn't recognized. Don't worry, your progress is saved!
+                </p>
+                {autoBackCountdown !== null && (
+                  <div className="bg-orange-100 border border-orange-300 rounded-lg p-3 mb-4">
+                    <p className="text-sm text-orange-900 font-medium">
+                      ⏱️ Automatically going back in <span className="font-bold text-lg">{autoBackCountdown}</span> second{autoBackCountdown !== 1 ? 's' : ''}...
+                    </p>
+                  </div>
+                )}
+                <div className="flex gap-3">
+                  <button
+                    onClick={handleBack}
+                    className="px-6 py-2.5 bg-orange-600 text-white rounded-lg font-semibold hover:bg-orange-700 transition-all shadow-md hover:shadow-lg transform hover:scale-105"
+                  >
+                    ← Go Back Now
+                  </button>
+                  <button
+                    onClick={onExit}
+                    className="px-6 py-2.5 bg-gray-200 text-gray-700 rounded-lg font-semibold hover:bg-gray-300 transition-colors"
+                  >
+                    Exit Game
+                  </button>
+                </div>
+              </div>
+            </div>
           </div>
         )}
 
