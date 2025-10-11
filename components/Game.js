@@ -35,30 +35,7 @@ export default function Game({ startArticle, targetArticle, difficulty, onExit }
     return () => clearInterval(timer)
   }, [startTime, isWon])
 
-  // Fetch leaderboard ONLY when player wins (not on game start)
-  useEffect(() => {
-    if (!isWon) return // Only fetch when won
-
-    const fetchLeaderboard = async () => {
-      setLoadingLeaderboard(true)
-      try {
-        const response = await fetch(
-          `/api/records/leaderboard?startArticle=${encodeURIComponent(startArticle)}&targetArticle=${encodeURIComponent(targetArticle)}&limit=5`
-        )
-        const data = await response.json()
-        if (data.success) {
-          setLeaderboard(data.records)
-        }
-      } catch (error) {
-        console.error('Error fetching leaderboard:', error)
-        // Silently fail - leaderboard is optional
-      } finally {
-        setLoadingLeaderboard(false)
-      }
-    }
-
-    fetchLeaderboard()
-  }, [isWon, startArticle, targetArticle])
+  // Leaderboard is fetched after submitting a record (in handleSubmitRecord)
 
   // Format time as MM:SS
   const formatTime = (seconds) => {
@@ -339,68 +316,7 @@ export default function Game({ startArticle, targetArticle, difficulty, onExit }
       </div>
 
       {/* Content */}
-      <div className="max-w-7xl mx-auto px-4 py-6">
-        <div className="flex gap-6">
-          {/* Left Sidebar - Leaderboard (Desktop Only) */}
-          <div className="hidden lg:block w-80 flex-shrink-0">
-            <div className="sticky top-24 bg-white rounded-lg shadow-sm p-4">
-              <h3 className="text-lg font-semibold text-gray-800 mb-4 flex items-center gap-2">
-                <span className="text-2xl">🏆</span>
-                Top Records
-              </h3>
-              {loadingLeaderboard ? (
-                <div className="text-center py-8 text-gray-500">
-                  <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600 mx-auto"></div>
-                  <p className="mt-2 text-sm">Loading...</p>
-                </div>
-              ) : leaderboard.length > 0 ? (
-                <div className="space-y-2">
-                  {leaderboard.map((record, index) => (
-                    <div
-                      key={record.id}
-                      className={`p-3 rounded-lg border transition-all ${
-                        index === 0
-                          ? 'bg-gradient-to-r from-yellow-50 to-amber-50 border-yellow-300'
-                          : index === 1
-                          ? 'bg-gradient-to-r from-gray-50 to-slate-50 border-gray-300'
-                          : index === 2
-                          ? 'bg-gradient-to-r from-orange-50 to-amber-50 border-orange-300'
-                          : 'bg-white border-gray-200'
-                      }`}
-                    >
-                      <div className="flex items-start gap-2">
-                        <div className={`text-xl font-bold ${
-                          index === 0 ? 'text-yellow-600' :
-                          index === 1 ? 'text-gray-600' :
-                          index === 2 ? 'text-orange-600' :
-                          'text-gray-400'
-                        }`}>
-                          {index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : `#${index + 1}`}
-                        </div>
-                        <div className="flex-1 min-w-0">
-                          <div className="font-semibold text-gray-900 truncate">{record.playerName}</div>
-                          <div className="text-xs text-gray-600">
-                            {record.clicks} clicks • {formatTime(record.durationSeconds)}
-                          </div>
-                          <div className="text-xs text-gray-400 mt-1">
-                            {new Date(record.createdAt).toLocaleDateString()}
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <div className="text-center py-8 text-gray-400">
-                  <p className="text-sm">No records yet.</p>
-                  <p className="text-xs mt-1">Be the first!</p>
-                </div>
-              )}
-            </div>
-          </div>
-
-          {/* Main Content Area */}
-          <div className="flex-1 min-w-0">
+      <div className="max-w-6xl mx-auto px-4 py-6">
             {loading && (
               <div className="flex justify-center items-center py-20">
                 <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600"></div>
@@ -451,17 +367,15 @@ export default function Game({ startArticle, targetArticle, difficulty, onExit }
               </div>
             )}
 
-            {!loading && !error && articleContent && (
-              <div className="bg-white rounded-lg shadow-sm p-6">
-                <div
-                  ref={contentRef}
-                  className="prose max-w-none"
-                  dangerouslySetInnerHTML={{ __html: articleContent }}
-                />
-              </div>
-            )}
+        {!loading && !error && articleContent && (
+          <div className="bg-white rounded-lg shadow-sm p-6">
+            <div
+              ref={contentRef}
+              className="prose max-w-none"
+              dangerouslySetInnerHTML={{ __html: articleContent }}
+            />
           </div>
-        </div>
+        )}
       </div>
 
       {/* Win Modal */}
