@@ -110,29 +110,15 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
 
-      <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 flex items-center justify-center p-4">
-      {/* Animated background effect */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute -inset-[10px] opacity-50">
-          <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl animate-blob"></div>
-          <div className="absolute top-1/3 right-1/4 w-96 h-96 bg-indigo-500 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-2000"></div>
-          <div className="absolute bottom-1/4 left-1/3 w-96 h-96 bg-pink-500 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-4000"></div>
-        </div>
-      </div>
-
-      <div className="relative bg-white/95 backdrop-blur-sm rounded-2xl shadow-2xl p-8 max-w-4xl w-full max-h-[95vh] overflow-y-auto border border-white/20">
-        {/* Header with icon */}
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
+      <div className="relative bg-white rounded-lg shadow-lg p-8 max-w-4xl w-full max-h-[95vh] overflow-y-auto border border-gray-200">
+        {/* Header */}
         <div className="text-center mb-8">
-          <div className="inline-block p-3 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl mb-4 shadow-lg">
-            <svg className="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-            </svg>
-          </div>
-          <h1 className="text-5xl font-bold bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 bg-clip-text text-transparent mb-3">
+          <h1 className="text-5xl font-bold text-gray-900 mb-3">
             Wiki Speedrun
           </h1>
           <p className="text-gray-600 text-lg">
-            Race through Wikipedia. Click your way to victory.
+            Navigate from one Wikipedia article to another as fast as you can.
           </p>
         </div>
 
@@ -146,13 +132,13 @@ export default function Home() {
               </h3>
               <button
                 onClick={() => { setShowCustom(true); setSelectedDifficulty(null); }}
-                className={`px-4 py-2 rounded-xl font-medium transition-all transform hover:scale-105 ${
+                className={`px-4 py-2 rounded-lg font-medium transition-colors ${
                   showCustom
-                    ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-lg'
+                    ? 'bg-blue-600 text-white'
                     : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                 }`}
               >
-                ✨ Custom
+                Custom
               </button>
             </div>
             <div className="grid grid-cols-5 gap-3">
@@ -180,7 +166,7 @@ export default function Home() {
               ))}
             </div>
             {selectedDifficulty && (
-              <div className="mt-4 p-4 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-xl border border-indigo-100">
+              <div className="mt-4 p-4 bg-blue-50 rounded-lg border border-blue-200">
                 <p className="text-sm text-gray-700 text-center font-medium">
                   {difficultyDescriptions[selectedDifficulty].description}
                 </p>
@@ -246,9 +232,9 @@ export default function Home() {
                     setTargetArticle(challenge.target)
                     setGameStarted(true)
                   }}
-                  className="px-5 py-2.5 bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-xl hover:from-indigo-700 hover:to-purple-700 transition-all font-medium shadow-lg hover:shadow-xl transform hover:scale-105"
+                  className="px-5 py-2.5 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium"
                 >
-                  🎲 Surprise Me
+                  Random Challenge
                 </button>
               </div>
 
@@ -307,41 +293,41 @@ export default function Home() {
             <button
               onClick={handleStartGame}
               disabled={!startArticle || !targetArticle}
-              className={`w-full py-4 rounded-xl font-bold text-lg transition-all transform ${
+              className={`w-full py-4 rounded-lg font-bold text-lg transition-colors ${
                 startArticle && targetArticle
-                  ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white hover:from-indigo-700 hover:to-purple-700 shadow-lg hover:shadow-xl hover:scale-[1.02]'
+                  ? 'bg-blue-600 text-white hover:bg-blue-700'
                   : 'bg-gray-200 text-gray-400 cursor-not-allowed'
               }`}
             >
               {startArticle && targetArticle
-                ? `🚀 Start: ${startArticle} → ${targetArticle}`
-                : '⚠️ Enter both articles to start'}
+                ? `Start: ${startArticle} → ${targetArticle}`
+                : 'Enter both articles to start'}
             </button>
           )}
 
           {/* How to Play */}
           {!selectedDifficulty && !showCustom && (
             <div className="border-t border-gray-200 pt-6">
-              <div className="bg-gradient-to-r from-indigo-50 via-purple-50 to-pink-50 rounded-xl p-6 border border-indigo-100">
+              <div className="bg-blue-50 rounded-lg p-6 border border-blue-100">
                 <h3 className="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2">
                   <span className="text-2xl">📖</span>
                   How to Play
                 </h3>
                 <div className="space-y-3">
                   <div className="flex items-start gap-3">
-                    <div className="flex-shrink-0 w-8 h-8 bg-gradient-to-br from-indigo-500 to-purple-500 text-white rounded-full flex items-center justify-center font-bold text-sm">1</div>
+                    <div className="flex-shrink-0 w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-sm">1</div>
                     <p className="text-gray-700 pt-1">Select a difficulty level (1-5) or create a custom challenge</p>
                   </div>
                   <div className="flex items-start gap-3">
-                    <div className="flex-shrink-0 w-8 h-8 bg-gradient-to-br from-purple-500 to-pink-500 text-white rounded-full flex items-center justify-center font-bold text-sm">2</div>
+                    <div className="flex-shrink-0 w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-sm">2</div>
                     <p className="text-gray-700 pt-1">Click any challenge card to start your speedrun</p>
                   </div>
                   <div className="flex items-start gap-3">
-                    <div className="flex-shrink-0 w-8 h-8 bg-gradient-to-br from-pink-500 to-red-500 text-white rounded-full flex items-center justify-center font-bold text-sm">3</div>
+                    <div className="flex-shrink-0 w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-sm">3</div>
                     <p className="text-gray-700 pt-1">Navigate by clicking Wikipedia article links only</p>
                   </div>
                   <div className="flex items-start gap-3">
-                    <div className="flex-shrink-0 w-8 h-8 bg-gradient-to-br from-green-500 to-emerald-500 text-white rounded-full flex items-center justify-center font-bold text-sm">4</div>
+                    <div className="flex-shrink-0 w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-sm">4</div>
                     <p className="text-gray-700 pt-1">Reach your target in the fewest clicks and fastest time!</p>
                   </div>
                 </div>
