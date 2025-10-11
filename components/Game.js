@@ -380,25 +380,25 @@ export default function Game({ startArticle, targetArticle, difficulty, onExit }
 
       {/* Win Modal */}
       {isWon && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
-          <div className="bg-white rounded-lg shadow-xl p-8 max-w-lg w-full max-h-[90vh] overflow-y-auto">
-            <h2 className="text-3xl font-bold text-center text-green-600 mb-4">
-              You Won!
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-3 sm:p-4 z-50">
+          <div className="bg-white rounded-lg shadow-xl p-4 sm:p-6 md:p-8 max-w-lg w-full max-h-[90vh] overflow-y-auto">
+            <h2 className="text-2xl sm:text-3xl font-bold text-center text-green-600 mb-3 sm:mb-4">
+              🎉 You Won!
             </h2>
 
             {/* Stats */}
-            <div className="space-y-3 mb-6">
+            <div className="space-y-2 sm:space-y-3 mb-4 sm:mb-6">
               <div className="flex justify-between items-center py-2 border-b">
-                <span className="text-gray-600">Time:</span>
-                <span className="font-mono font-bold text-lg">{formatTime(elapsedTime)}</span>
+                <span className="text-sm sm:text-base text-gray-600">Time:</span>
+                <span className="font-mono font-bold text-base sm:text-lg">{formatTime(elapsedTime)}</span>
               </div>
               <div className="flex justify-between items-center py-2 border-b">
-                <span className="text-gray-600">Clicks:</span>
-                <span className="font-mono font-bold text-lg">{clicks}</span>
+                <span className="text-sm sm:text-base text-gray-600">Clicks:</span>
+                <span className="font-mono font-bold text-base sm:text-lg">{clicks}</span>
               </div>
               <div className="py-2">
-                <span className="text-gray-600 block mb-2">Path taken:</span>
-                <div className="text-sm text-gray-700 bg-gray-50 rounded p-3 max-h-32 overflow-y-auto">
+                <span className="text-sm sm:text-base text-gray-600 block mb-2">Path taken:</span>
+                <div className="text-xs sm:text-sm text-gray-700 bg-gray-50 rounded p-2 sm:p-3 max-h-24 sm:max-h-32 overflow-y-auto">
                   {path.join(' → ')}
                 </div>
               </div>
@@ -406,12 +406,12 @@ export default function Game({ startArticle, targetArticle, difficulty, onExit }
 
             {/* Record Submission Form */}
             {!submitted ? (
-              <form onSubmit={handleSubmitRecord} className="mb-6 border-t pt-6">
-                <h3 className="text-lg font-semibold text-gray-800 mb-3">
+              <form onSubmit={handleSubmitRecord} className="mb-4 sm:mb-6 border-t pt-4 sm:pt-6">
+                <h3 className="text-base sm:text-lg font-semibold text-gray-800 mb-3">
                   📊 Submit to Leaderboard
                 </h3>
-                <div className="mb-4">
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                <div className="mb-3 sm:mb-4">
+                  <label className="block text-xs sm:text-sm font-medium text-gray-700 mb-2">
                     Your Name
                   </label>
                   <input
@@ -420,14 +420,14 @@ export default function Game({ startArticle, targetArticle, difficulty, onExit }
                     onChange={(e) => setPlayerName(e.target.value)}
                     placeholder="Enter your name"
                     maxLength={50}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent outline-none"
+                    className="w-full px-3 sm:px-4 py-2 text-sm sm:text-base border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent outline-none"
                     disabled={submitting}
                   />
                 </div>
                 <button
                   type="submit"
                   disabled={submitting || !playerName.trim()}
-                  className={`w-full py-3 rounded-lg font-semibold transition-colors ${
+                  className={`w-full py-2.5 sm:py-3 rounded-lg font-semibold text-sm sm:text-base transition-colors ${
                     submitting || !playerName.trim()
                       ? 'bg-gray-300 text-gray-500 cursor-not-allowed'
                       : 'bg-green-600 text-white hover:bg-green-700'
@@ -437,13 +437,13 @@ export default function Game({ startArticle, targetArticle, difficulty, onExit }
                 </button>
               </form>
             ) : (
-              <div className="mb-6 border-t pt-6">
-                <div className="bg-green-50 border border-green-200 rounded-lg p-4 mb-4">
-                  <h3 className="text-lg font-semibold text-green-800 mb-2">
+              <div className="mb-4 sm:mb-6 border-t pt-4 sm:pt-6">
+                <div className="bg-green-50 border border-green-200 rounded-lg p-3 sm:p-4 mb-4">
+                  <h3 className="text-base sm:text-lg font-semibold text-green-800 mb-2">
                     ✓ Record Submitted!
                   </h3>
                   {recordInfo && (
-                    <div className="text-sm text-green-700 space-y-1">
+                    <div className="text-xs sm:text-sm text-green-700 space-y-1">
                       {recordInfo.isShortestPath && (
                         <div className="font-bold">🏆 NEW RECORD: Shortest Path!</div>
                       )}
@@ -461,19 +461,19 @@ export default function Game({ startArticle, targetArticle, difficulty, onExit }
 
             {/* Leaderboard */}
             {leaderboard.length > 0 && (
-              <div className="mb-6 border-t pt-6">
-                <h3 className="text-lg font-semibold text-gray-800 mb-4 flex items-center gap-2">
-                  <span className="text-2xl">🏆</span>
+              <div className="mb-4 sm:mb-6 border-t pt-4 sm:pt-6">
+                <h3 className="text-base sm:text-lg font-semibold text-gray-800 mb-3 sm:mb-4 flex items-center gap-2">
+                  <span className="text-xl sm:text-2xl">🏆</span>
                   Top Speedruns
                 </h3>
                 {loadingLeaderboard ? (
-                  <div className="text-center py-4 text-gray-500">Loading...</div>
+                  <div className="text-center py-4 text-sm text-gray-500">Loading...</div>
                 ) : (
                   <div className="space-y-2">
                     {leaderboard.map((record, index) => (
                       <div
                         key={record.id}
-                        className={`p-4 rounded-lg border-2 transition-all ${
+                        className={`p-3 sm:p-4 rounded-lg border-2 transition-all ${
                           index === 0
                             ? 'bg-gradient-to-r from-yellow-50 to-amber-50 border-yellow-300'
                             : index === 1
@@ -483,9 +483,9 @@ export default function Game({ startArticle, targetArticle, difficulty, onExit }
                             : 'bg-white border-gray-200'
                         }`}
                       >
-                        <div className="flex items-center justify-between">
-                          <div className="flex items-center gap-3 flex-1">
-                            <div className={`text-2xl font-bold ${
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="flex items-center gap-2 sm:gap-3 flex-1 min-w-0">
+                            <div className={`text-lg sm:text-2xl font-bold flex-shrink-0 ${
                               index === 0 ? 'text-yellow-600' :
                               index === 1 ? 'text-gray-600' :
                               index === 2 ? 'text-orange-600' :
@@ -493,15 +493,15 @@ export default function Game({ startArticle, targetArticle, difficulty, onExit }
                             }`}>
                               {index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : `#${index + 1}`}
                             </div>
-                            <div className="flex-1">
-                              <div className="font-semibold text-gray-900">{record.playerName}</div>
-                              <div className="text-sm text-gray-600">
+                            <div className="flex-1 min-w-0">
+                              <div className="font-semibold text-sm sm:text-base text-gray-900 truncate">{record.playerName}</div>
+                              <div className="text-xs sm:text-sm text-gray-600">
                                 {record.clicks} clicks • {formatTime(record.durationSeconds)}
                               </div>
                             </div>
                           </div>
-                          <div className="text-right">
-                            <div className="text-xs text-gray-500">
+                          <div className="text-right flex-shrink-0">
+                            <div className="text-[10px] sm:text-xs text-gray-500">
                               {new Date(record.createdAt).toLocaleDateString()}
                             </div>
                           </div>
@@ -514,11 +514,11 @@ export default function Game({ startArticle, targetArticle, difficulty, onExit }
             )}
 
             {/* Action Buttons */}
-            <div className="flex gap-3">
+            <div className="flex flex-col sm:flex-row gap-2 sm:gap-3">
               <div className="flex-1 relative">
                 <button
                   onClick={handleShare}
-                  className="w-full bg-indigo-600 text-white py-3 rounded-lg font-semibold hover:bg-indigo-700 transition-colors"
+                  className="w-full bg-indigo-600 text-white py-2.5 sm:py-3 rounded-lg font-semibold text-sm sm:text-base hover:bg-indigo-700 transition-colors"
                 >
                   📤 Share
                 </button>
@@ -528,45 +528,45 @@ export default function Game({ startArticle, targetArticle, difficulty, onExit }
                   <div className="absolute bottom-full mb-2 left-0 right-0 bg-white rounded-lg shadow-xl border border-gray-200 overflow-hidden z-10">
                     <button
                       onClick={shareToTwitter}
-                      className="w-full px-4 py-3 text-left hover:bg-blue-50 transition-colors flex items-center gap-3 border-b border-gray-100"
+                      className="w-full px-3 sm:px-4 py-2.5 sm:py-3 text-left hover:bg-blue-50 transition-colors flex items-center gap-2 sm:gap-3 border-b border-gray-100"
                     >
-                      <span className="text-xl">🐦</span>
-                      <span className="font-medium text-gray-700">Share on Twitter</span>
+                      <span className="text-lg sm:text-xl">🐦</span>
+                      <span className="font-medium text-sm sm:text-base text-gray-700">Share on Twitter</span>
                     </button>
                     <button
                       onClick={shareToFacebook}
-                      className="w-full px-4 py-3 text-left hover:bg-blue-50 transition-colors flex items-center gap-3 border-b border-gray-100"
+                      className="w-full px-3 sm:px-4 py-2.5 sm:py-3 text-left hover:bg-blue-50 transition-colors flex items-center gap-2 sm:gap-3 border-b border-gray-100"
                     >
-                      <span className="text-xl">📘</span>
-                      <span className="font-medium text-gray-700">Share on Facebook</span>
+                      <span className="text-lg sm:text-xl">📘</span>
+                      <span className="font-medium text-sm sm:text-base text-gray-700">Share on Facebook</span>
                     </button>
                     <button
                       onClick={shareToLinkedIn}
-                      className="w-full px-4 py-3 text-left hover:bg-blue-50 transition-colors flex items-center gap-3 border-b border-gray-100"
+                      className="w-full px-3 sm:px-4 py-2.5 sm:py-3 text-left hover:bg-blue-50 transition-colors flex items-center gap-2 sm:gap-3 border-b border-gray-100"
                     >
-                      <span className="text-xl">💼</span>
-                      <span className="font-medium text-gray-700">Share on LinkedIn</span>
+                      <span className="text-lg sm:text-xl">💼</span>
+                      <span className="font-medium text-sm sm:text-base text-gray-700">Share on LinkedIn</span>
                     </button>
                     <button
                       onClick={shareToWhatsApp}
-                      className="w-full px-4 py-3 text-left hover:bg-green-50 transition-colors flex items-center gap-3 border-b border-gray-100"
+                      className="w-full px-3 sm:px-4 py-2.5 sm:py-3 text-left hover:bg-green-50 transition-colors flex items-center gap-2 sm:gap-3 border-b border-gray-100"
                     >
-                      <span className="text-xl">💬</span>
-                      <span className="font-medium text-gray-700">Share on WhatsApp</span>
+                      <span className="text-lg sm:text-xl">💬</span>
+                      <span className="font-medium text-sm sm:text-base text-gray-700">Share on WhatsApp</span>
                     </button>
                     <button
                       onClick={copyToClipboard}
-                      className="w-full px-4 py-3 text-left hover:bg-gray-50 transition-colors flex items-center gap-3"
+                      className="w-full px-3 sm:px-4 py-2.5 sm:py-3 text-left hover:bg-gray-50 transition-colors flex items-center gap-2 sm:gap-3"
                     >
-                      <span className="text-xl">📋</span>
-                      <span className="font-medium text-gray-700">Copy to Clipboard</span>
+                      <span className="text-lg sm:text-xl">📋</span>
+                      <span className="font-medium text-sm sm:text-base text-gray-700">Copy to Clipboard</span>
                     </button>
                   </div>
                 )}
               </div>
               <button
                 onClick={handlePlayAgain}
-                className="flex-1 bg-gray-600 text-white py-3 rounded-lg font-semibold hover:bg-gray-700 transition-colors"
+                className="flex-1 bg-gray-600 text-white py-2.5 sm:py-3 rounded-lg font-semibold text-sm sm:text-base hover:bg-gray-700 transition-colors"
               >
                 🔄 Play Again
               </button>
