@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
-import { prisma } from '../../../../lib/prisma.js';
+import { prisma } from '@/lib/prisma';
 
-export async function GET(request: Request) {
+export async function GET(request) {
   try {
     const { searchParams } = new URL(request.url);
     const startArticle = searchParams.get('startArticle');
@@ -9,7 +9,7 @@ export async function GET(request: Request) {
     const difficulty = searchParams.get('difficulty');
     const limit = parseInt(searchParams.get('limit') || '10', 10);
 
-    let where: any = {};
+    let where = {};
 
     if (startArticle && targetArticle) {
       where = {
@@ -36,10 +36,10 @@ export async function GET(request: Request) {
       records
     });
 
-  } catch (error: any) {
+  } catch (error) {
     console.error('Error fetching leaderboard:', error);
     return NextResponse.json(
-      { success: false, error: 'Failed to fetch leaderboard: ' + (error?.message || 'Unknown error') },
+      { success: false, error: 'Failed to fetch leaderboard: ' + error.message },
       { status: 500 }
     );
   }
