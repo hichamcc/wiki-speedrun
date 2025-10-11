@@ -3,6 +3,7 @@ import { prisma } from '../../../../lib/prisma.js';
 
 // Use Node.js runtime for Prisma
 export const runtime = 'nodejs';
+export const dynamic = 'force-dynamic';
 
 export async function GET(request) {
   try {
