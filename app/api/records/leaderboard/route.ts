@@ -3,15 +3,15 @@ import { prisma } from '../../../../lib/prisma';
 
 export const runtime = 'nodejs';
 
-export async function GET(request) {
+export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
     const startArticle = searchParams.get('startArticle');
     const targetArticle = searchParams.get('targetArticle');
     const difficulty = searchParams.get('difficulty');
-    const limit = parseInt(searchParams.get('limit') || '10');
+    const limit = parseInt(searchParams.get('limit') || '10', 10);
 
-    let where = {};
+    let where: any = {};
 
     if (startArticle && targetArticle) {
       where = {
@@ -20,7 +20,7 @@ export async function GET(request) {
       };
     } else if (difficulty) {
       where = {
-        difficulty: parseInt(difficulty)
+        difficulty: parseInt(difficulty, 10)
       };
     }
 
@@ -38,10 +38,10 @@ export async function GET(request) {
       records
     });
 
-  } catch (error) {
+  } catch (error: any) {
     console.error('Error fetching leaderboard:', error);
     return NextResponse.json(
-      { success: false, error: 'Failed to fetch leaderboard: ' + error.message },
+      { success: false, error: 'Failed to fetch leaderboard: ' + (error?.message || 'Unknown error') },
       { status: 500 }
     );
   }
